@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qalam — Читающая нация</title>
+  <style>
+    :root{--bg:#e7f3f3;--card:#fff;--text:#15323d;--muted:#66808a;--teal:#2eb2ba;--pink:#ff6e91;--yellow:#ffd166;--shadow:0 8px 28px rgba(27,70,83,.12)}
+    :root.dark{--bg:#10252d;--card:#193741;--text:#edf7f8;--muted:#9ab3b8;--teal:#51c4c9;--shadow:0 8px 28px rgba(0,0,0,.28)}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input,textarea,select{font:inherit} button{cursor:pointer}
+    header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:10;background:rgba(231,243,243,.92);backdrop-filter:blur(12px)}
+    .brand{font-size:26px;font-weight:900;color:var(--teal);line-height:.9}.brand small{display:block;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.08em;margin-top:7px}
+    nav{display:flex;gap:6px} nav button{border:0;background:none;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:3px solid transparent} nav button.active{color:var(--text);border-color:var(--teal)}
+    .actions{display:flex;gap:8px}.btn{border:0;border-radius:999px;background:var(--teal);color:white;padding:10px 16px;font-weight:800}.btn.out{background:var(--card);color:var(--text);border:1px solid #b9d1d4}.icon-btn{width:42px;height:42px;border-radius:50%;border:0;background:var(--card);color:var(--text);font-weight:900}
+    main{max-width:1120px;margin:24px auto;padding:0 18px 48px}.hero{min-height:280px;border-radius:28px;padding:38px 44px;background:linear-gradient(135deg,#79d7da,#25abb5);color:white;display:flex;align-items:center;justify-content:space-between;overflow:hidden;box-shadow:var(--shadow)}
+    .hero-copy{max-width:590px}.tag{display:inline-block;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.22);font-size:12px;font-weight:800}.hero h1{font-size:44px;line-height:1.05;margin:14px 0 10px}.hero p{font-size:18px;opacity:.95;margin:0 0 22px}.hero .owl{width:190px;height:190px;border-radius:50%;background:white;display:grid;place-items:center;font-size:110px;box-shadow:inset 0 -12px 20px rgba(20,90,100,.08);animation:float 3s ease-in-out infinite}
+    @keyframes float{50%{transform:translateY(-8px) rotate(2deg)}}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-top:32px}.section-head h2{margin:0}.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:var(--shadow);transition:.2s}.card:hover{transform:translateY(-4px)}.book-card{display:flex;flex-direction:column;min-height:190px}.book-card h3{margin:12px 0 2px;font-size:20px}.book-card .author{color:var(--muted);font-size:14px}.book-card .spacer{flex:1}.chips{display:flex;gap:8px;margin:12px 0}.chip{border:2px solid #bcdfe1;background:white;border-radius:999px;padding:8px 14px;color:var(--text);font-weight:700}.chip.active{background:var(--teal);border-color:var(--teal);color:white}
+    .read-card{max-width:760px;margin:auto}.read-card h2{font-size:32px}.read-text{font-size:18px;line-height:1.8;white-space:pre-wrap}.question{border-bottom:1px solid #dde9ea;padding:14px 0}.answer{display:block;width:100%;text-align:left;border:2px solid #cfe3e4;background:white;border-radius:14px;margin:7px 0;padding:10px 14px}.answer.selected{background:#aee1e3}.answer.correct{background:#bcebd2;border-color:#61c08c}.answer.wrong{background:#ffd0d8;border-color:#f28ba3}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(16,46,56,.45);display:grid;place-items:center;padding:18px;z-index:30}.modal{width:min(420px,100%);background:white;border-radius:24px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.25)}.modal input{width:100%;border:2px solid #cfe3e4;border-radius:12px;padding:12px;margin:8px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{text-align:center}.stat strong{display:block;font-size:28px;color:var(--teal)}
+    :root.dark header{background:rgba(16,37,45,.92)}:root.dark .modal{background:var(--card)}:root.dark .modal input,:root.dark .answer,:root.dark .chip{background:var(--card);color:var(--text);border-color:#3d626b}:root.dark .hero{box-shadow:var(--shadow)}
+    @media(max-width:800px){header{height:auto;min-height:72px;flex-wrap:wrap;padding:10px 18px}.brand{order:1}nav{order:3;width:100%;overflow:auto}nav button{flex:1}.actions{order:2}.hero{padding:28px;min-height:240px}.hero h1{font-size:34px}.hero .owl{width:130px;height:130px;font-size:76px}.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){header{padding:10px 12px}.brand{font-size:22px}.brand small{display:none}.actions .btn.out{display:none}.hero{align-items:flex-end;position:relative;padding:24px}.hero-copy{max-width:75%}.hero h1{font-size:28px}.hero p{font-size:15px}.hero .owl{position:absolute;right:-24px;top:-12px;width:110px;height:110px;font-size:64px;opacity:.95}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Qalam <small>ЧИТАЮЩАЯ НАЦИЯ</small></div>
+    <nav id="nav"></nav>
+    <div class="actions"><button class="icon-btn" id="theme" title="Тёмная тема">◐</button><button class="icon-btn" id="lang">Қ</button><button class="btn out" id="loginBtn">Войти</button><button class="btn" id="registerBtn">Регистрация</button></div>
+  </header>
+  <main id="main"></main>
+  <div id="modal"></div>
+  <script>
+    const ru={home:'Главная',library:'Библиотека',quests:'Квесты',rating:'Рейтинг',cabinet:'Кабинет',login:'Войти',logout:'Выйти',read:'Читать',all:'Все'};
+    const kk={home:'Басты бет',library:'Кітапхана',quests:'Квесттер',rating:'Рейтинг',cabinet:'Кабинет',login:'Кіру',logout:'Шығу',read:'Оқу',all:'Барлығы'};
+    let lang='ru',page='home',filter='all';
+    let state=JSON.parse(localStorage.getItem('qalamState')||'{"points":0,"streak":0,"read":[],"fed":0,"user":null,"role":"user"}');
+    let accounts=JSON.parse(localStorage.getItem('qalamAccounts')||'{}');
+    let theme=localStorage.getItem('qalamTheme')||'light';
+    document.documentElement.classList.toggle('dark',theme==='dark');
+    const books=[
+      {id:1,age:'4–7 лет',genre:'Сказки',title:'Колобок',author:'Русская народная сказка',text:'Жили-были старик со старухой. Просит старик старуху испечь колобок, но муки почти не осталось. Старуха по коробу поскребла, по сусеку помела — и замесила колобок на сметане. Положила его на окошко остужаться, а колобок покатился дальше и дальше.',questions:[['Что попросил старик испечь?','Колобок','Пирог','Кашу'],['Куда положили колобок остывать?','На окошко','На печку','В погреб']]},
+      {id:2,age:'4–7 лет',genre:'Сказки',title:'Репка',author:'Русская народная сказка',text:'Посадил дед репку. Выросла репка большая-пребольшая. Стал дед репку тянуть, тянет-потянет — вытянуть не может. Позвал дед бабку, бабка внучку, внучка Жучку, Жучка кошку, а кошка мышку. Только вместе они смогли вытащить репку.',questions:[['Кто позвал дедку бабку?','Дед','Внучка','Мышка'],['Кто помог вытянуть репку последним?','Мышка','Кошка','Жучка']]},
+      {id:3,age:'8–10 лет',genre:'Рассказы',title:'Косточка',author:'Л. Н. Толстой',text:'Купила мать слив и хотела дать их детям после обеда. Ваня никогда не ел слив и всё нюхал их. Когда никого не было в комнате, он схватил одну сливу и съел. Перед обедом мать сосчитала сливы и увидела, что одной не хватает.',questions:[['Что хотела сделать мать со сливами?','Дать детям после обеда','Продать их','Съесть сама'],['Кто съел сливу?','Ваня','Отец','Мать']]},
+      {id:4,age:'8–10 лет',genre:'Басни',title:'Ворона и Лисица',author:'И. А. Крылов',text:'Ворона где-то нашла кусочек сыра и уселась на ель позавтракать. Лисица увидела сыр и решила похвалить ворону. Она сказала, что у вороны чудесный голос. Ворона поверила лести, каркнула — и сыр упал прямо Лисице в лапы.',questions:[['Что держала Ворона?','Кусочек сыра','Яблоко','Хлеб'],['Что сделала Ворона после похвал?','Каркнула','Улетела молча','Спрятала сыр']]},
+      {id:5,age:'11–13 лет',genre:'Мудрые слова',title:'Слова назидания',author:'Абай Құнанбайұлы',text:'Адамға ғылым мен білім керек. Оқымайтын адам — көзі бар соқыр. Білімді іздеген адам еңбектен қашпайды и каждый день узнаёт что-то новое. Учёный человек отвечает за свои слова и поступки.',questions:[['Что нужно человеку?','Наука и знания','Только богатство','Только игра'],['Какой человек ищет знания?','Трудолюбивый','Ленивый','Безответственный']]},
+      {id:6,age:'11–13 лет',genre:'Стихи',title:'Парус',author:'М. Ю. Лермонтов',text:'Белеет парус одинокий в тумане моря голубом. Что ищет он в стране далёкой и что покинул он в краю родном? Под парусом светлая лазурь, над ним золотой луч солнца. А он просит бурю, словно в бурях есть покой.',questions:[['Какой парус описан в стихотворении?','Одинокий','Красный','Большой'],['Чего просит парус?','Бури','Спокойной гавани','Спать']]}
+    ];
+    const $=s=>document.querySelector(s);
+    const save=()=>{
+      localStorage.setItem('qalamState',JSON.stringify(state));
+      if(state.role==='user'&&state.user){
+        const key=Object.keys(accounts).find(k=>accounts[k].name===state.user);
+        if(key){
+          accounts[key]={...accounts[key],points:state.points,streak:state.streak,read:state.read,fed:state.fed};
+          localStorage.setItem('qalamAccounts',JSON.stringify(accounts));
+        }
+      }
+    };
+    function nav(){
+      const t=lang==='ru'?ru:kk;
+      const items=[['home',t.home],['library',t.library],['quests',t.quests],['rating',t.rating],['cabinet',t.cabinet]];
+      if(state.role==='admin')items.push(['admin',lang==='ru'?'Админ':'Әкімші']);
+      $('#nav').innerHTML=items.map(x=>`<button class="${page===x[0]?'active':''}" onclick="go('${x[0]}')">${x[1]}</button>`).join('');
+      $('#loginBtn').textContent=state.user?state.user+' · '+t.logout:t.login;
+      $('#registerBtn').style.display=state.user?'none':'';
+    }
+    function go(p){page=p;nav();render();scrollTo(0,0)}
+    function card(b){return `<article class="card book-card"><span class="tag" style="color:#2c6d73;background:#dff3f3;width:max-content">${b.age}</span><h3>${b.title}</h3><div class="author">${b.author}</div><div class="spacer"></div><button class="btn" onclick="openBook(${b.id})">${lang==='ru'?'Читать':'Оқу'}</button></article>`}
+    function render(){
+      nav();
+      if(page==='home')home();
+      if(page==='library')library();
+      if(page==='quests')quests();
+      if(page==='rating')rating();
+      if(page==='cabinet')cabinet();
+      if(page==='admin')admin();
+    }
+    function home(){
+      $('#main').innerHTML=`<section class="hero"><div class="hero-copy"><span class="tag">Сегодня · 12 декабря</span><h1>Читай больше.<br>Открывай миры.</h1><p>Книги, квесты и новые знания каждый день</p><button class="btn" style="background:white;color:#227e85" onclick="go('library')">Начать чтение</button></div><div class="owl">🦉</div></section><div class="section-head"><h2>Популярные книги</h2><button class="chip" onclick="go('library')">Все книги →</button></div><div class="grid">${books.slice(0,3).map(card).join('')}</div>`;
+    }
+    function library(){
+      const groups=['all','4–7 лет','8–10 лет','11–13 лет'];
+      $('#main').innerHTML=`<div class="section-head"><h2>Библиотека</h2></div><div class="chips">${groups.map(g=>`<button class="chip ${filter===g?'active':''}" onclick="filter='${g}';library()">${g==='all'?(lang==='ru'?'Все':'Барлығы'):g}</button>`).join('')}</div><div class="grid">${books.filter(b=>filter==='all'||b.age===filter).map(card).join('')}</div>`;
+    }
+    function openBook(id){
+      const b=books.find(x=>x.id===id);
+      let answers=[];
+      $('#main').innerHTML=`<article class="card read-card"><button class="chip" onclick="go('library')">← Библиотека</button><h2>${b.title}</h2><div class="author">${b.author}</div><div class="read-text">${b.text}</div><hr style="border:0;border-top:1px solid #dde9ea;margin:24px 0"><h3>Проверка</h3>${b.questions.map((q,i)=>`<div class="question"><b>${i+1}. ${q[0]}</b>${q.slice(1).sort(()=>Math.random()-.5).map(a=>`<button class="answer" onclick="pick(this,${i},${JSON.stringify(a)===JSON.stringify(q[1])})">${a}</button>`).join('')}</div>`).join('')}<button class="btn" onclick="checkAnswers(${id})">Проверить</button><div id="result"></div></article>`;
+      window.pick=(el,i,right)=>{el.parentElement.querySelectorAll('.answer').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');answers[i]=right};
+      window.checkAnswers=id=>{
+        let ok=answers.filter(Boolean).length;
+        const els=document.querySelectorAll('.answer');
+        els.forEach(el=>{if(el.classList.contains('selected')&&(el.onclick+'').includes('true'))el.classList.add('correct')});
+        if(ok>=Math.ceil(books.find(x=>x.id===id).questions.length*.67)){
+          if(!state.read.includes(id)){state.read.push(id);state.points+=30;state.streak++;save()}
+          $('#result').innerHTML=`<p><b>Тест пройден! +30 💎</b></p>`;
+        }else $('#result').innerHTML=`<p>Нужно ответить верно хотя бы на 2 вопроса.</p>`;
+      };
+      scrollTo(0,0);
+    }
+    function quests(){
+      if(!state.user){openLogin();return}
+      $('#main').innerHTML=`<div class="section-head"><h2>Квесты дня</h2></div><div class="grid"><article class="card"><h3>📖 Прочитай главу</h3><p>${state.read.length>0?'Выполнено':'Прочитай одну книгу'}</p></article><article class="card"><h3>✅ Пройди тест</h3><p>${state.read.length>0?'Выполнено':'Ответь на вопросы'}</p></article><article class="card"><h3>🦉 Покормить сову</h3><p>Кристаллы: ${state.points}</p><button class="btn" onclick="feed()">Покормить за 10 💎</button></article></div>`;
+    }
+    function feed(){if(state.points<10)return alert('Недостаточно кристаллов');state.points-=10;state.fed++;save();quests()}
+    function rating(){
+      const rows=[['1','5А','Гимназия №1','420'],['2','4Б','Школа №12','380'],['3','7В','Лицей №3','350'],...(state.user?[['4',state.user,'Моя школа',state.points]]:[])];
+      $('#main').innerHTML=`<div class="section-head"><h2>Рейтинг школ</h2></div><div class="card"><table style="width:100%;border-collapse:collapse">${rows.map(r=>`<tr><td style="padding:12px">${r[0]}</td><td style="padding:12px;font-weight:800">${r[1]}</td><td style="padding:12px">${r[2]}</td><td style="padding:12px;color:#20a4aa;font-weight:900">${r[3]} 💎</td></tr>`).join('')}</table></div>`;
+    }
+    function cabinet(){
+      if(!state.user){openLogin();return}
+      $('#main').innerHTML=`<div class="section-head"><h2>Кабинет ${state.user}</h2></div><div class="stats"><div class="card stat"><strong>💎 ${state.points}</strong>Кристаллы</div><div class="card stat"><strong>🔥 ${state.streak}</strong>Дней подряд</div><div class="card stat"><strong>📚 ${state.read.length}</strong>Прочитано</div><div class="card stat"><strong>⭐ ${1+Math.floor(state.points/40)}</strong>Уровень</div></div>`;
+    }
+    function admin(){
+      if(state.role!=='admin'){go('home');return}
+      const users=Object.values(accounts);
+      $('#main').innerHTML=`<div class="section-head"><h2>Админ-панель</h2></div><div class="grid"><div class="card stat"><strong>${users.length}</strong>Аккаунтов</div><div class="card stat"><strong>${books.length}</strong>Книг</div><div class="card stat"><strong>${users.reduce((n,u)=>n+(u.points||0),0)}</strong>Кристаллов пользователей</div></div><div class="card" style="margin-top:16px"><h3>Пользователи</h3>${users.length?users.map(u=>`<div style="display:flex;justify-content:space-between;border-bottom:1px solid #dde9ea;padding:10px 0"><b>${u.name}</b><span>${u.points||0} 💎</span></div>`).join(''):'<p>Пока нет зарегистрированных пользователей.</p>'}</div>`;
+    }
+    function openLogin(){
+      $('#modal').innerHTML=`<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><h2>Вход в Qalam</h2><input id="name" placeholder="Имя или логин"><input id="password" type="password" placeholder="Пароль"><button class="btn" style="width:100%" onclick="login()">Войти</button><button class="chip" style="width:100%;margin-top:8px" onclick="openRegister()">Создать аккаунт</button></div></div>`;
+    }
+    function openRegister(){
+      $('#modal').innerHTML=`<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><h2>Регистрация</h2><input id="regName" placeholder="Имя"><input id="regLogin" placeholder="Логин"><input id="regPassword" type="password" placeholder="Пароль"><button class="btn" style="width:100%" onclick="register()">Зарегистрироваться</button><button class="chip" style="width:100%;margin-top:8px" onclick="openLogin()">Уже есть аккаунт</button></div></div>`;
+    }
+    function closeModal(){ $('#modal').innerHTML='' }
+    function register(){
+      const name=$('#regName').value.trim(),login=$('#regLogin').value.trim().toLowerCase(),password=$('#regPassword').value;
+      if(name.length<2||login.length<3||password.length<4)return alert('Имя: 2+ символа, логин: 3+, пароль: 4+ символа');
+      if(accounts[login])return alert('Такой логин уже зарегистрирован');
+      accounts[login]={name,password,points:0,streak:0,read:[],fed:0,role:'user'};
+      localStorage.setItem('qalamAccounts',JSON.stringify(accounts));
+      state={points:0,streak:0,read:[],fed:0,user:name,role:'user'};
+      save();closeModal();nav();render();
+    }
+    function login(){
+      const login=$('#name').value.trim().toLowerCase(),password=$('#password').value;
+      if(login==='admin'&&password==='admin123'){
+        state={points:0,streak:0,read:[],fed:0,user:'Администратор',role:'admin'};
+        save();closeModal();go('admin');return;
+      }
+      const account=accounts[login];
+      if(!account||account.password!==password)return alert('Неверный логин или пароль');
+      state={points:account.points||0,streak:account.streak||0,read:account.read||[],fed:account.fed||0,user:account.name,role:'user'};
+      save();closeModal();nav();render();
+    }
+    $('#lang').onclick=()=>{lang=lang==='ru'?'kk':'ru';$('#lang').textContent=lang==='ru'?'Қ':'RU';render()};
+    $('#theme').onclick=()=>{
+      theme=theme==='dark'?'light':'dark';
+      document.documentElement.classList.toggle('dark',theme==='dark');
+      localStorage.setItem('qalamTheme',theme);
+      $('#theme').textContent=theme==='dark'?'☀':'◐';
+    };
+    $('#theme').textContent=theme==='dark'?'☀':'◐';
+    $('#registerBtn').onclick=openRegister;
+    $('#loginBtn').onclick=()=>state.user?(state={...state,user:null,role:'user'},save(),go('home')):openLogin();
+    render();
+  </script>
+</body>
+</html>
